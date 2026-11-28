@@ -1,0 +1,8 @@
+LIBRARY XCRDAPI
+EXPORTS
+    XcrdOpenPackageW
+    XcrdReadChunk
+    XcrdClosePackage
+    XcrdOpenMappedPackageW
+    XcrdGetZeroCopyPointer
+    XcrdCloseMappedPackage

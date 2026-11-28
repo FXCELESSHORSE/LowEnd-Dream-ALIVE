@@ -1,0 +1,5 @@
+LIBRARY Bink2Scarlett
+EXPORTS
+    BinkScarlett_Open
+    BinkScarlett_DoFrame
+    BinkScarlett_Close

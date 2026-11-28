@@ -1,0 +1,4 @@
+LIBRARY mini_dbg
+EXPORTS
+    GdkMiniDbg_Init
+    GdkMiniDbg_GetContext
