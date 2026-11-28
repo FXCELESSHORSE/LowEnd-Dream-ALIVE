@@ -107,8 +107,8 @@
                         ],
     "integridade_arquivos_texto":  {
                                        "status":  "APROVADO",
-                                       "data_utc":  "2026-11-28T17:39:25Z",
-                                       "arquivos_analisados":  48,
+                                       "data_utc":  "2026-11-28T17:53:40Z",
+                                       "arquivos_analisados":  49,
                                        "extensoes_analisadas":  [
                                                                     ".md",
                                                                     ".c",
