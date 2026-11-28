@@ -1,4 +1,4 @@
-﻿{
+{
     "projeto":  "LowEnd-Dream-ALIVE",
     "regra_verificacao":  "Compilou nao significa que funcionou; retornou sucesso nao significa que integrou.",
     "gerado_em_utc":  "2026-11-28T17:33:34Z",
@@ -104,5 +104,26 @@
                                 "status":  "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO",
                                 "saida":  "[1/4 OK] Todos os 6 simbolos resolvidos com assinatura identica ao gdk_compat.h. | [2/4 OK] Leitura por bloco (52 bytes em buffer de 64 bytes) concluida. | [3/4 OK] Zero-Copy MMAP identico byte a byte ao ReadChunk: \"LOWEND_DREAM_ALIVE_RX580_PAYLOAD_OK!\" | [4/4 OK] Protecao de fronteira e limpeza total (baseView, hMapping, hFile, fileSize) comprovadas!"
                             }
-                        ]
+                        ],
+    "integridade_arquivos_texto":  {
+                                       "status":  "APROVADO",
+                                       "data_utc":  "2026-11-28T17:39:25Z",
+                                       "arquivos_analisados":  48,
+                                       "extensoes_analisadas":  [
+                                                                    ".md",
+                                                                    ".c",
+                                                                    ".h",
+                                                                    ".cpp",
+                                                                    ".hpp",
+                                                                    ".ps1",
+                                                                    ".json",
+                                                                    ".def"
+                                                                ],
+                                       "arquivos_com_controles_invalidos":  [
+
+                                                                            ],
+                                       "arquivos_com_utf8_invalido":  [
+
+                                                                      ]
+                                   }
 }

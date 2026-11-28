@@ -1,16 +1,42 @@
-﻿# Status de Verificacao Tecnica — LowEnd-Dream-ALIVE
+# Status de Verificação Técnica — LowEnd-Dream-ALIVE
 
-## 1. O que Foi Comprovado por Testes Independentes
-- **Subsistema de memoria (gdk_layer/core/xmem.c via 	ests/test_xmem.c):**
-  1. Reserva de espaco virtual de 24 GB (MEM_RESERVE / PAGE_NOACCESS) sem comprometimento de RAM fisica.
-  2. Confirmacao (MEM_COMMIT / PAGE_READWRITE) de 64 MB com integridade verificada em todas as 16.384 paginas de 4 KB.
-  3. Mapeamento fisico compartilhado bidirecional (*aliasing*) via CreateFileMappingW + MapViewOfFileEx.
-- **Leitor de pacotes e I/O Zero-Copy (gdk_layer/core/XCRDAPI.c via 	ests/test_xcrdapi.c):**
-  1. Resolucao e compatibilidade estrita de tipos dos 6 simbolos exportados com gdk_compat.h (-Wall -Wextra -Werror).
-  2. Leitura por bloco (XcrdOpenPackageW + XcrdReadChunk) e mapeamento em memoria (XcrdOpenMappedPackageW + XcrdGetZeroCopyPointer) identicos byte a byte nos 52 bytes de ssets/test_pack.xcrd.
-  3. Protecao contra leitura fora dos limites (out-of-bounds retornando NULL) e fechamento completo de handles e visoes (XcrdCloseMappedPackage).
+> Princípio: compilou não significa que funcionou; retornou sucesso não significa que integrou.
 
-## 2. O que Ainda Esta Pendente de Validacao
-- **Teste unitario do subsistema grafico (	ests/test_d3d12_xs.c):** Validar isoladamente D3D12Xs_CreateWrappedDevice, os 44 thunks x64 e D3D12Xs_InitRenderer na AMD Radeon RX 580.
-- **Manifesto automatizado de build (docs/build_manifest.json):** Registrar hashes SHA-256 e resultados de compilacao das DLLs e testes.
-- **Integracao end-to-end:** Conectar os modulos validados de forma incremental apos concluir os testes isolados de cada camada.
+## 1. Testes unitários isolados
+
+### Memória — xmem.c
+Arquivo de teste: `tests/test_xmem.c`
+
+Resultados locais reportados:
+- Reserva de espaço virtual de 24 GB.
+- Commit de 64 MB e verificações de leitura e escrita.
+- Mapeamento compartilhado bidirecional usando APIs de memória do Windows.
+
+Observação: o teste de mapeamento compartilhado não comprova equivalência com o sistema de páginas físicas do Xbox.
+
+### Leitura de pacotes — XCRDAPI.c
+Arquivo de teste: `tests/test_xcrdapi.c`
+
+Resultados locais reportados:
+- Resolução dos seis símbolos exportados.
+- Leitura convencional de 52 bytes.
+- Comparação byte a byte com a visão mapeada em memória.
+- Verificação de limites e liberação dos recursos.
+
+O pacote utilizado é sintético: `assets/test_pack.xcrd`.
+
+## 2. Automação
+
+- `scripts/run_verified_tests.ps1`: executor dos testes existentes.
+- `scripts/check_text_integrity.ps1`: auditoria de integridade dos arquivos de texto.
+- `docs/build_manifest.json`: registro de hashes e evidências.
+
+## 3. Integração ainda não comprovada
+
+- Integração conjunta dos módulos de memória e armazenamento.
+- Inicialização completa do runtime.
+- Compatibilidade da camada gráfica.
+- Readback do backbuffer real.
+- Sincronização e diagnóstico de objetos COM com `ReportLiveDeviceObjects`.
+
+O estado dos módulos deve distinguir aprovação isolada de integração end-to-end.
