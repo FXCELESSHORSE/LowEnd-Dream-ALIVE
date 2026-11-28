@@ -11,10 +11,10 @@ int main(void) {
     HMODULE h = LoadLibraryA("C:\\Jogos\\GTA6-PC-Port\\build\\gdk\\xmem.dll");
     if (!h) { printf("[FALHA] Nao carregou xmem.dll\n"); return 1; }
 
-    PFN_XMemVirtualAlloc fnVirt          = (PFN_XMemVirtualAlloc)GetProcAddress(h, "XMemVirtualAlloc");
-    PFN_XMemAllocatePhysicalPages fnPhys = (PFN_XMemAllocatePhysicalPages)GetProcAddress(h, "XMemAllocatePhysicalPages");
-    PFN_XMemMapPhysicalPages fnMap       = (PFN_XMemMapPhysicalPages)GetProcAddress(h, "XMemMapPhysicalPages");
-    PFN_XMemFreePhysicalPages fnFreePhys = (PFN_XMemFreePhysicalPages)GetProcAddress(h, "XMemFreePhysicalPages");
+    PFN_XMemVirtualAlloc fnVirt          = (PFN_XMemVirtualAlloc)(void*)GetProcAddress(h, "XMemVirtualAlloc");
+    PFN_XMemAllocatePhysicalPages fnPhys = (PFN_XMemAllocatePhysicalPages)(void*)GetProcAddress(h, "XMemAllocatePhysicalPages");
+    PFN_XMemMapPhysicalPages fnMap       = (PFN_XMemMapPhysicalPages)(void*)GetProcAddress(h, "XMemMapPhysicalPages");
+    PFN_XMemFreePhysicalPages fnFreePhys = (PFN_XMemFreePhysicalPages)(void*)GetProcAddress(h, "XMemFreePhysicalPages");
 
     // 1. Reserva virtual de 24 GB (0 bytes RAM fisica)
     size_t res24 = 24ULL * 1024ULL * 1024ULL * 1024ULL;

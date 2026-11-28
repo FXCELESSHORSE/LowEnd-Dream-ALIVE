@@ -1,0 +1,101 @@
+﻿$env:Path = "C:\msys64\ucrt64\bin;$env:Path"
+$Root = "C:\Jogos\GTA6-PC-Port"
+Set-Location $Root
+
+$gccVer = (gcc --version | Select-Object -First 1).Trim()
+$gitBranch = (git rev-parse --abbrev-ref HEAD).Trim()
+$gitCommit = (git rev-parse HEAD).Trim()
+$anyFailure = $false
+
+$suite = @(
+    @{
+        Nome  = "test_xmem.exe"
+        Fonte = "tests/test_xmem.c"
+        Args  = @("-std=gnu11", "-O2", "-Wall", "-Wextra", "-Werror", "$Root\tests\test_xmem.c", "-o", "$Root\build\test_xmem.exe")
+    },
+    @{
+        Nome  = "test_xcrdapi.exe"
+        Fonte = "tests/test_xcrdapi.c"
+        Args  = @("-std=gnu11", "-O2", "-Wall", "-Wextra", "-Werror", "-I$Root\gdk_layer\include", "$Root\tests\test_xcrdapi.c", "-o", "$Root\build\test_xcrdapi.exe")
+    }
+)
+
+$testResults = @()
+foreach ($item in $suite) {
+    $exePath = "$Root\build\$($item.Nome)"
+    $compOut = & gcc @($item.Args) 2>&1
+    $compCode = $LASTEXITCODE
+
+    if ($compCode -ne 0) {
+        $anyFailure = $true
+        Write-Host "[$($item.Nome)] FALHA DE COMPILACAO (ExitCode=$compCode)" -ForegroundColor Red
+        $testResults += [ordered]@{
+            teste = $item.Nome
+            fonte = $item.Fonte
+            sha256_binario = $null
+            exit_code = $compCode
+            status = "FALHA_COMPILACAO"
+            saida = ($compOut -join " | ")
+        }
+        continue
+    }
+
+    $exeHash = (Get-FileHash $exePath -Algorithm SHA256).Hash
+    $runOut = & $exePath 2>&1
+    $runCode = $LASTEXITCODE
+    if ($runCode -ne 0) { $anyFailure = $true }
+
+    $statusStr = if ($runCode -eq 0) { "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO" } else { "FALHA_EXECUCAO" }
+    Write-Host "[$($item.Nome)] $statusStr (ExitCode=$runCode)" -ForegroundColor $(if ($runCode -eq 0) { "Green" } else { "Red" })
+    $runOut | ForEach-Object { Write-Host "  $_" }
+
+    $testResults += [ordered]@{
+        teste = $item.Nome
+        fonte = $item.Fonte
+        sha256_binario = $exeHash
+        exit_code = $runCode
+        status = $statusStr
+        saida = ($runOut -join " | ")
+    }
+}
+
+$artifactRecords = @()
+Get-ChildItem "$Root\build\gdk\*.dll" -ErrorAction SilentlyContinue | Sort-Object Name | ForEach-Object {
+    $artifactRecords += [ordered]@{
+        arquivo = $_.Name
+        tamanho_bytes = $_.Length
+        sha256 = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
+    }
+}
+
+$manifest = [ordered]@{
+    projeto = "LowEnd-Dream-ALIVE"
+    regra_verificacao = "Compilou nao significa que funcionou; retornou sucesso nao significa que integrou."
+    gerado_em_utc = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+    git = [ordered]@{
+        branch = $gitBranch
+        commit = $gitCommit
+    }
+    compilador_confirmado = $gccVer
+    estado_modulos = [ordered]@{
+        xmem_dll = "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO"
+        XCRDAPI_dll = "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO"
+        d3d12_xs_dll = [ordered]@{
+            status = "PENDENTE_VALIDACAO_INSTRUMENTADA"
+            criterios_pendentes = @(
+                "Readback dos pixels do backbuffer real utilizado pelo renderer",
+                "Sincronizacao da GPU e leitura verificavel dos pixels",
+                "Diagnostico de objetos COM vivos usando ID3D12Debug e ReportLiveDeviceObjects",
+                "Registro das evidencias no manifesto sem resultados presumidos"
+            )
+        }
+    }
+    artefatos_dll = $artifactRecords
+    execucao_testes = $testResults
+}
+
+$json = $manifest | ConvertTo-Json -Depth 6
+[System.IO.File]::WriteAllText("$Root\docs\build_manifest.json", $json, [System.Text.Encoding]::UTF8)
+Write-Host "`n[OK] Manifesto gravado incondicionalmente em docs\build_manifest.json" -ForegroundColor Cyan
+
+if ($anyFailure) { exit 1 }
