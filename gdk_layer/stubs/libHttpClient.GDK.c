@@ -1,2 +1,39 @@
-﻿#include "gdk_compat.h"
-GDK_API int __stdcall HCInitialize(void* param) { (void)param; return 0; }
+#include "gdk_compat.h"
+GDK_API int __stdcall HCCleanupAsync(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallCloseHandle(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallCreate(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallDuplicateHandle(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallGetRequestUrl(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallPerformAsync(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestGetHeaderAtIndex(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestGetNumHeaders(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestGetRequestBodyBytes(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestGetRetryAllowed(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestGetRetryCacheId(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestGetRetryDelay(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestGetTimeout(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestGetTimeoutWindow(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestGetUrl(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestSetHeader(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestSetRequestBodyBytes(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestSetRequestBodyString(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestSetRetryAllowed(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestSetRetryCacheId(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestSetRetryDelay(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestSetTimeout(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestSetTimeoutWindow(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallRequestSetUrl(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallResponseGetHeader(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallResponseGetHeaderAtIndex(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallResponseGetNetworkErrorCode(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallResponseGetNumHeaders(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallResponseGetPlatformNetworkErrorMessage(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallResponseGetResponseBodyBytes(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallResponseGetResponseBodyBytesSize(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallResponseGetResponseString(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallResponseGetStatusCode(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCHttpCallSetTracing(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCInitialize(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCSettingsGetTraceLevel(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCTraceImplMessage(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }
+GDK_API int __stdcall HCTraceSetEtwEnabled(uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)a; (void)b; (void)c; (void)d; return 0; }

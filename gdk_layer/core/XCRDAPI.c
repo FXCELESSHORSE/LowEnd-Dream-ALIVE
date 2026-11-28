@@ -1,4 +1,4 @@
-﻿#include "gdk_compat.h"
+#include "gdk_compat.h"
 
 GDK_API HANDLE __stdcall XcrdOpenPackageW(const wchar_t* path) {
     if (!path) return INVALID_HANDLE_VALUE;
@@ -71,4 +71,29 @@ GDK_API void __stdcall XcrdCloseMappedPackage(XcrdMappedPackage* pkg) {
         pkg->hFile = INVALID_HANDLE_VALUE;
     }
     pkg->fileSize = 0;
+}
+
+static HRESULT __stdcall Xcrd_QI(void* s, REFIID r, void** p) { (void)r; if (p) *p = s; return 0; }
+static uint32_t __stdcall Xcrd_AddRef(void* s) { (void)s; return 2; }
+static uint32_t __stdcall Xcrd_Release(void* s) { (void)s; return 1; }
+static HRESULT __stdcall Xcrd_FacStub(void* s, uint64_t a, uint64_t b, uint64_t c, uint64_t d) { (void)s; (void)a; (void)b; (void)c; (void)d; return 0; }
+
+static void** g_dstorageObj = NULL;
+
+GDK_API HRESULT __stdcall DStorageGetFactory(REFIID riid, void** ppv) {
+    (void)riid;
+    if (!g_dstorageObj) {
+        void** vtbl = (void**)HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, 32 * sizeof(void*));
+        void** obj  = (void**)HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, 4 * sizeof(void*));
+        if (vtbl && obj) {
+            *(vtbl + 0) = (void*)Xcrd_QI;
+            *(vtbl + 1) = (void*)Xcrd_AddRef;
+            *(vtbl + 2) = (void*)Xcrd_Release;
+            for (int i = 3; i < 32; i++) *(vtbl + i) = (void*)Xcrd_FacStub;
+            *obj = (void*)vtbl;
+            g_dstorageObj = obj;
+        }
+    }
+    if (ppv) *ppv = (void*)g_dstorageObj;
+    return 0;
 }

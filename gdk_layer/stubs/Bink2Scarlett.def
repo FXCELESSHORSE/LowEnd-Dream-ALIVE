@@ -3,3 +3,26 @@ EXPORTS
     BinkScarlett_Open
     BinkScarlett_DoFrame
     BinkScarlett_Close
+    BinkClose
+    BinkDoFrame
+    BinkDoFrameAsyncMulti
+    BinkDoFrameAsyncWait
+    BinkFreeGlobals
+    BinkGetFrameBuffersInfo
+    BinkGetKeyFrame
+    BinkGetPlatformInfo
+    BinkGoto
+    BinkNextFrame
+    BinkOpenWithOptions
+    BinkPause
+    BinkRegisterFrameBuffers
+    BinkRequestStopAsyncThreadsMulti
+    BinkSetMemory
+    BinkSetOSFileCallbacks
+    BinkSetSoundSystem
+    BinkSetVolume
+    BinkSetWillLoop
+    BinkShouldSkip
+    BinkStartAsyncThread
+    BinkWait
+    BinkWaitStopAsyncThreadsMulti

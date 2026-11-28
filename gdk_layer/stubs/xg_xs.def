@@ -1,3 +1,5 @@
-LIBRARY "xg_xs"
+LIBRARY xg_xs
 EXPORTS
     XGComputeTextureLayout
+    XGCreateTextureComputer
+    XGSuggestSwizzleMode

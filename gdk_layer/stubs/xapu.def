@@ -1,3 +1,8 @@
-LIBRARY "xapu"
+LIBRARY xapu
 EXPORTS
     XAPUCreateInstance
+    XApuConnect
+    XApuDequeueResult
+    XApuDisconnect
+    XApuEnqueueCommand
+    XApuGetResultCount

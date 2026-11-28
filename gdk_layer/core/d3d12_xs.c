@@ -1,4 +1,4 @@
-﻿int _fltused = 0;
+int _fltused = 0;
 #define COBJMACROS
 #include <initguid.h>
 #include <d3d12.h>
@@ -165,3 +165,34 @@ GDK_API void __stdcall D3D12Xs_ShutdownRenderer(void) {
     if (g_cmdQueue)   { ID3D12CommandQueue_Release(g_cmdQueue); g_cmdQueue = NULL; }
 }
 
+
+typedef HRESULT (__stdcall *PFN_D3D12CreateDevice_Pc)(IUnknown*, D3D_FEATURE_LEVEL, REFIID, void**);
+typedef HRESULT (__stdcall *PFN_D3D12SerializeVerRootSig_Pc)(const D3D12_VERSIONED_ROOT_SIGNATURE_DESC*, ID3DBlob**, ID3DBlob**);
+
+GDK_API HRESULT __stdcall D3D12ConfigureVirtualMemoryX(uint64_t a, uint64_t b) {
+    (void)a; (void)b; return 0;
+}
+
+HRESULT __stdcall D3D12SerializeVersionedRootSignature(const D3D12_VERSIONED_ROOT_SIGNATURE_DESC* pRootSig, ID3DBlob** ppBlob, ID3DBlob** ppErr) {
+    HMODULE h = LoadLibraryW(L"d3d12.dll");
+    if (h) {
+        PFN_D3D12SerializeVerRootSig_Pc fn = (PFN_D3D12SerializeVerRootSig_Pc)GetProcAddress(h, "D3D12SerializeVersionedRootSignature");
+        if (fn) return fn(pRootSig, ppBlob, ppErr);
+    }
+    return 0;
+}
+
+GDK_API HRESULT __stdcall D3D12XboxCreateDevice(void* pAdapter, const void* pParams, REFIID riid, void** ppDevice) {
+    (void)pAdapter; (void)pParams; (void)riid;
+    HMODULE h = LoadLibraryW(L"d3d12.dll");
+    if (!h) return -2147467259;
+    PFN_D3D12CreateDevice_Pc fn = (PFN_D3D12CreateDevice_Pc)GetProcAddress(h, "D3D12CreateDevice");
+    if (!fn) return -2147467259;
+    void* realDev = NULL;
+    HRESULT hr = fn(NULL, D3D_FEATURE_LEVEL_12_0, &IID_ID3D12Device, &realDev);
+    if (SUCCEEDED(hr) && realDev) {
+        g_realDevice = realDev;
+        if (ppDevice) *ppDevice = &g_wrappedDevice;
+    }
+    return hr;
+}

@@ -1,3 +1,6 @@
-LIBRARY "amd_fidelityfx_loader_xbox"
+LIBRARY amd_fidelityfx_loader_xbox
 EXPORTS
-    FfxXboxGetInterface
+    ffxCreateContext
+    ffxDestroyContext
+    ffxDispatch
+    ffxQuery
