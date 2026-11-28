@@ -1,4 +1,4 @@
-﻿$env:Path = "C:\msys64\ucrt64\bin;$env:Path"
+$env:Path = "C:\msys64\ucrt64\bin;$env:Path"
 $Root = "C:\Jogos\GTA6-PC-Port"
 Set-Location $Root
 
@@ -8,6 +8,11 @@ $gitCommit = (git rev-parse HEAD).Trim()
 $anyFailure = $false
 
 $suite = @(
+    @{
+        Nome  = "test_xmem_multithread.exe"
+        Fonte = "tests/test_xmem_multithread.c"
+        Args  = @("-std=gnu11", "-O2", "-Wall", "-Wextra", "-Werror", "$Root\tests\test_xmem_multithread.c", "-o", "$Root\build\test_xmem_multithread.exe")
+    },
     @{
         Nome  = "test_xmem.exe"
         Fonte = "tests/test_xmem.c"
@@ -78,7 +83,7 @@ $manifest = [ordered]@{
     }
     compilador_confirmado = $gccVer
     estado_modulos = [ordered]@{
-        xmem_dll = "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO"
+        xmem_dll = "APROVADO_TESTE_ISOLADO_E_CONCORRENTE_NAO_INTEGRADO"
         XCRDAPI_dll = "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO"
         d3d12_xs_dll = [ordered]@{
             status = "PENDENTE_VALIDACAO_INSTRUMENTADA"

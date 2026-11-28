@@ -1,14 +1,14 @@
 {
     "projeto":  "LowEnd-Dream-ALIVE",
     "regra_verificacao":  "Compilou nao significa que funcionou; retornou sucesso nao significa que integrou.",
-    "gerado_em_utc":  "2026-11-28T17:33:34Z",
+    "gerado_em_utc":  "2026-11-28T18:08:08Z",
     "git":  {
                 "branch":  "main",
-                "commit":  "a0c307c3a4bee501dfbaf383a46d0d786e8e3b96"
+                "commit":  "16b84d6c09975d6f388e3ac827b2eee10d06b741"
             },
     "compilador_confirmado":  "gcc.exe (Rev7, Built by MSYS2 project) 16.2.0",
     "estado_modulos":  {
-                           "xmem_dll":  "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO",
+                           "xmem_dll":  "APROVADO_TESTE_ISOLADO_E_CONCORRENTE_NAO_INTEGRADO",
                            "XCRDAPI_dll":  "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO",
                            "d3d12_xs_dll":  {
                                                 "status":  "PENDENTE_VALIDACAO_INSTRUMENTADA",
@@ -24,27 +24,27 @@
                           {
                               "arquivo":  "AcpHal.dll",
                               "tamanho_bytes":  2048,
-                              "sha256":  "AAF99F919E50BB17ABC926E2E2445A99FD400729FDD0F54A8CF3F94FDD6A4FC0"
+                              "sha256":  "BD312549BF45790910A0C3DE1B00A52DC362EB3D7DAE2FBE9487F1E860414874"
                           },
                           {
                               "arquivo":  "amd_fidelityfx_loader_xbox.dll",
                               "tamanho_bytes":  2048,
-                              "sha256":  "4C82B3090A4CA1391E44436673EEDD17DB623ACFF1B8922561AB4DD0749B057E"
+                              "sha256":  "564D1620CC59A1575D33457524FAD610CCC55D5539AFC90B72F9DF4D31898B27"
                           },
                           {
                               "arquivo":  "Bink2Scarlett.dll",
                               "tamanho_bytes":  2560,
-                              "sha256":  "8D64A78D43066AA0B7F0056193FF102B6274553CFB0A171F1801839D2846B6D2"
+                              "sha256":  "92CC7916DBD8986F10C320DD691D61332982A112E42454CB38A881104CA9EAC0"
                           },
                           {
                               "arquivo":  "chad.dll",
                               "tamanho_bytes":  2048,
-                              "sha256":  "ECD38DCEF6E291A031F4F935D886F8B41546F7C2F523B261EB33A821A633C47E"
+                              "sha256":  "67B335276C3BEA8C971F897E3ADC4CE61E6428D5F95514869BA3A2021368CEBF"
                           },
                           {
                               "arquivo":  "d3d12_xs.dll",
                               "tamanho_bytes":  6144,
-                              "sha256":  "E4720A656C765D8657BD516E8B5672A77700968B428E9D56AD52E37ECEE51924"
+                              "sha256":  "56A96C98FCA266A784EBC129E119B47E005B60FF5EC09641EA2A42D8A39BCDDB"
                           },
                           {
                               "arquivo":  "GameInput.dll",
@@ -54,52 +54,60 @@
                           {
                               "arquivo":  "libHttpClient.GDK.dll",
                               "tamanho_bytes":  4096,
-                              "sha256":  "B56B9678169BCA8C567FBD2AAD537D66F54F5A5C49D0B93BC3121F25C760180F"
+                              "sha256":  "1C3A72EB79DAFF772000BACC1E2E87C3D2FA124973566996807EA2A50E4238F5"
                           },
                           {
                               "arquivo":  "mini_dbg.dll",
                               "tamanho_bytes":  2048,
-                              "sha256":  "EE9595349EB6BCD424E80C0C36702EDDDA4BE5488D2D967BC9661208CDA130B2"
+                              "sha256":  "0998D80BC020D21C8210B3713343DC21483621B08FDF18CD5EE77EFBDDFAC675"
                           },
                           {
                               "arquivo":  "xapu.dll",
                               "tamanho_bytes":  2048,
-                              "sha256":  "994125EB7B69C641B54FF3A897E4D5F184B6A06C813D2F0B42E9E24073A3B6C6"
+                              "sha256":  "09F8E7F76CE9918CA2C8E6C87B83C784218D92EB88FB7560DFDD369FC29C9F1E"
                           },
                           {
                               "arquivo":  "XboxBvhBuilder.dll",
                               "tamanho_bytes":  2560,
-                              "sha256":  "16561B8FD3387D48D535DCF925BD44FDF06263E7C017E8306E56195F618B97CB"
+                              "sha256":  "F1AC6625AA9A1F5838B5B135A0EE77A036C2B0EE53BB7D5A9340F796FA27ED1D"
                           },
                           {
                               "arquivo":  "XCRDAPI.dll",
                               "tamanho_bytes":  3584,
-                              "sha256":  "966274A8965CEAC56E6DFBF228FFA2F6D136BD8E8E99A286247AD9778ED0249C"
+                              "sha256":  "5DA33AD6A1BD737D29CDBF9487DB2DB4BC044FBBAA17FB1F446B83A6B6DD65D4"
                           },
                           {
                               "arquivo":  "xg_xs.dll",
                               "tamanho_bytes":  2048,
-                              "sha256":  "78C1D75E56413DE4A56ABCC5009CFF7E6895E83DB126B8001057E7EA48CA2CD7"
+                              "sha256":  "BCFBFED24243F6983869500B1A905A7D7E1DF2828DA93EC151C1A1C40F8DD7ED"
                           },
                           {
                               "arquivo":  "xmem.dll",
-                              "tamanho_bytes":  4096,
-                              "sha256":  "FDE662EE7CD63154A049201CAD174BA81EC650DEBA7F62141E4D5296A930E390"
+                              "tamanho_bytes":  4608,
+                              "sha256":  "AA83E77E3307DDC6781840C2EA71206648A823004837B78D7B49D82D4333A56E"
                           }
                       ],
     "execucao_testes":  [
                             {
-                                "teste":  "test_xmem.exe",
-                                "fonte":  "tests/test_xmem.c",
-                                "sha256_binario":  "F2EEED5F85003C4C0B7BA13A9EAB5056B8DCC8ACB68B8083111E6CF1FE4DCA86",
+                                "teste":  "test_xmem_multithread.exe",
+                                "fonte":  "tests/test_xmem_multithread.c",
+                                "sha256_binario":  "9ED37CB002C08A9AFF8BD515F5B1CF47F7CADF319607ADBE9B990391D01CC55E",
                                 "exit_code":  0,
                                 "status":  "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO",
-                                "saida":  "[1/3 OK] Reserva virtual 24 GB: 000002006A940000 | [2/3 OK] Todas as 16.384 paginas (inicio, 32MB e fim 64MB-4) validadas! | [3/3 OK] Aliasing fisico bidirecional comprovado (0x12345678 \u003c-\u003e 0x87654321)!"
+                                "saida":  "[OK] Estresse concorrente aprovado (8 threads x 64 ciclos = 512 operacoes, contador final=0 bytes)!"
+                            },
+                            {
+                                "teste":  "test_xmem.exe",
+                                "fonte":  "tests/test_xmem.c",
+                                "sha256_binario":  "C9CC31CE986B8298AE99FA6A139B0DCDC3147AB43B7604C71E22E2ED9A2B850C",
+                                "exit_code":  0,
+                                "status":  "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO",
+                                "saida":  "[1/3 OK] Reserva virtual 24 GB: 0000020226FE0000 | [2/3 OK] Todas as 16.384 paginas (inicio, 32MB e fim 64MB-4) validadas! | [3/3 OK] Aliasing fisico bidirecional comprovado (0x12345678 \u003c-\u003e 0x87654321)!"
                             },
                             {
                                 "teste":  "test_xcrdapi.exe",
                                 "fonte":  "tests/test_xcrdapi.c",
-                                "sha256_binario":  "1B3BC4DC662EDCA6DC9B6B75C941DD7EBD6BA74366E9A1E984FDAF16C780071A",
+                                "sha256_binario":  "F810BD6043499BD09BE2F61E3F3FA73972F3C7E14B79D6D3A0A145503C15E633",
                                 "exit_code":  0,
                                 "status":  "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO",
                                 "saida":  "[1/4 OK] Todos os 6 simbolos resolvidos com assinatura identica ao gdk_compat.h. | [2/4 OK] Leitura por bloco (52 bytes em buffer de 64 bytes) concluida. | [3/4 OK] Zero-Copy MMAP identico byte a byte ao ReadChunk: \"LOWEND_DREAM_ALIVE_RX580_PAYLOAD_OK!\" | [4/4 OK] Protecao de fronteira e limpeza total (baseView, hMapping, hFile, fileSize) comprovadas!"
@@ -107,8 +115,8 @@
                         ],
     "integridade_arquivos_texto":  {
                                        "status":  "APROVADO",
-                                       "data_utc":  "2026-11-28T17:53:40Z",
-                                       "arquivos_analisados":  49,
+                                       "data_utc":  "2026-11-28T18:08:09Z",
+                                       "arquivos_analisados":  50,
                                        "extensoes_analisadas":  [
                                                                     ".md",
                                                                     ".c",
