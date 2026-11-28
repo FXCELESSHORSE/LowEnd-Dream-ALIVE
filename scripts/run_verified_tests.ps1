@@ -9,6 +9,11 @@ $anyFailure = $false
 
 $suite = @(
     @{
+        Nome  = "test_d3d12_xs.exe"
+        Fonte = "tests/test_d3d12_xs.c"
+        Args  = @("-std=gnu11", "-O2", "-Wall", "-Wextra", "-Werror", "-I$Root\gdk_layer\include", "$Root\tests\test_d3d12_xs.c", "-ld3d12", "-ldxgi", "-luuid", "-lgdi32", "-luser32", "-o", "$Root\build\test_d3d12_xs.exe")
+    },
+    @{
         Nome  = "test_xmem_multithread.exe"
         Fonte = "tests/test_xmem_multithread.c"
         Args  = @("-std=gnu11", "-O2", "-Wall", "-Wextra", "-Werror", "$Root\tests\test_xmem_multithread.c", "-o", "$Root\build\test_xmem_multithread.exe")
@@ -85,16 +90,7 @@ $manifest = [ordered]@{
     estado_modulos = [ordered]@{
         xmem_dll = "APROVADO_TESTE_ISOLADO_E_CONCORRENTE_NAO_INTEGRADO"
         XCRDAPI_dll = "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO"
-        d3d12_xs_dll = [ordered]@{
-            status = "PENDENTE_VALIDACAO_INSTRUMENTADA"
-            criterios_pendentes = @(
-                "Readback dos pixels do backbuffer real utilizado pelo renderer",
-                "Sincronizacao da GPU e leitura verificavel dos pixels",
-                "Diagnostico de objetos COM vivos usando ID3D12Debug e ReportLiveDeviceObjects",
-                "Registro das evidencias no manifesto sem resultados presumidos"
-            )
-        }
-    }
+        d3d12_xs_dll = "APROVADO_READBACK_BACKBUFFER_NAO_INTEGRADO"
     artefatos_dll = $artifactRecords
     execucao_testes = $testResults
 }

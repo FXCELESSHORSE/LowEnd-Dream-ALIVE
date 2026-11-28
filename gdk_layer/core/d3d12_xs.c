@@ -53,6 +53,9 @@ static ID3D12Fence*               g_fence       = NULL;
 static HANDLE                     g_fenceEvent  = NULL;
 static UINT64                     g_fenceValue  = 0;
 static UINT                       g_rtvDescSize = 0;
+static UINT                       g_rtWidth = 0;
+static UINT                       g_rtHeight = 0;
+static UINT                       g_lastRenderedIdx = 0;
 
 static void mem_zero_local(void* dst, size_t n) {
     uint8_t* p = (uint8_t*)dst;
@@ -114,6 +117,9 @@ GDK_API int __stdcall D3D12Xs_InitRenderer(HWND hwnd, uint32_t width, uint32_t h
     ID3D12GraphicsCommandList_Close(g_cmdList);
 
     if (FAILED(ID3D12Device_CreateFence(dev, 0, D3D12_FENCE_FLAG_NONE, &IID_ID3D12Fence, (void**)&g_fence))) return 0;
+    g_rtWidth = width;
+    g_rtHeight = height;
+    g_lastRenderedIdx = 0;
     g_fenceEvent = CreateEventW(NULL, FALSE, FALSE, NULL);
     return 1;
 }
@@ -146,11 +152,101 @@ GDK_API int __stdcall D3D12Xs_RenderClearFrame(float r, float g, float b, float 
 
     ID3D12CommandList* ppLists[1] = { (ID3D12CommandList*)g_cmdList };
     ID3D12CommandQueue_ExecuteCommandLists(g_cmdQueue, 1, ppLists);
+    g_lastRenderedIdx = backBufferIdx;
     IDXGISwapChain3_Present(g_swapChain, 1, 0);
     WaitForGpuIdle();
     return 1;
 }
 
+
+GDK_API int __stdcall D3D12Xs_ReadbackLastFrame(void* outRgbaBuffer, uint32_t bufferSize, uint32_t* outWidth, uint32_t* outHeight, uint32_t* outRowPitch) {
+    if (!g_swapChain || !g_cmdAlloc || !g_cmdList || !g_cmdQueue || g_rtWidth == 0 || g_rtHeight == 0) return 0;
+    ID3D12Device* dev = (ID3D12Device*)&g_wrappedDevice;
+    ID3D12Resource* targetRt = *(g_renderTargets + g_lastRenderedIdx);
+    if (!targetRt) return 0;
+
+    UINT rowPitch = (g_rtWidth * 4U + 255U) & ~255U;
+    UINT totalSize = rowPitch * g_rtHeight;
+    if (outWidth) *outWidth = g_rtWidth;
+    if (outHeight) *outHeight = g_rtHeight;
+    if (outRowPitch) *outRowPitch = rowPitch;
+    if (!outRgbaBuffer || bufferSize < totalSize) return 0;
+
+    D3D12_HEAP_PROPERTIES rbHeap;
+    mem_zero_local(&rbHeap, sizeof(rbHeap));
+    rbHeap.Type = D3D12_HEAP_TYPE_READBACK;
+
+    D3D12_RESOURCE_DESC rbDesc;
+    mem_zero_local(&rbDesc, sizeof(rbDesc));
+    rbDesc.Dimension = D3D12_RESOURCE_DIMENSION_BUFFER;
+    rbDesc.Width = (UINT64)totalSize;
+    rbDesc.Height = 1;
+    rbDesc.DepthOrArraySize = 1;
+    rbDesc.MipLevels = 1;
+    rbDesc.SampleDesc.Count = 1;
+    rbDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
+
+    ID3D12Resource* rbBuf = NULL;
+    if (FAILED(ID3D12Device_CreateCommittedResource(dev, &rbHeap, D3D12_HEAP_FLAG_NONE, &rbDesc, D3D12_RESOURCE_STATE_COPY_DEST, NULL, &IID_ID3D12Resource, (void**)&rbBuf)) || !rbBuf) {
+        return 0;
+    }
+
+    ID3D12CommandAllocator_Reset(g_cmdAlloc);
+    ID3D12GraphicsCommandList_Reset(g_cmdList, g_cmdAlloc, NULL);
+
+    D3D12_RESOURCE_BARRIER bar;
+    mem_zero_local(&bar, sizeof(bar));
+    bar.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
+    bar.Transition.pResource = targetRt;
+    bar.Transition.StateBefore = D3D12_RESOURCE_STATE_PRESENT;
+    bar.Transition.StateAfter = D3D12_RESOURCE_STATE_COPY_SOURCE;
+    bar.Transition.Subresource = D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES;
+    ID3D12GraphicsCommandList_ResourceBarrier(g_cmdList, 1, &bar);
+
+    D3D12_TEXTURE_COPY_LOCATION srcLoc;
+    mem_zero_local(&srcLoc, sizeof(srcLoc));
+    srcLoc.pResource = targetRt;
+    srcLoc.Type = D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX;
+    srcLoc.SubresourceIndex = 0;
+
+    D3D12_TEXTURE_COPY_LOCATION dstLoc;
+    mem_zero_local(&dstLoc, sizeof(dstLoc));
+    dstLoc.pResource = rbBuf;
+    dstLoc.Type = D3D12_TEXTURE_COPY_TYPE_PLACED_FOOTPRINT;
+    dstLoc.PlacedFootprint.Offset = 0;
+    dstLoc.PlacedFootprint.Footprint.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+    dstLoc.PlacedFootprint.Footprint.Width = g_rtWidth;
+    dstLoc.PlacedFootprint.Footprint.Height = g_rtHeight;
+    dstLoc.PlacedFootprint.Footprint.Depth = 1;
+    dstLoc.PlacedFootprint.Footprint.RowPitch = rowPitch;
+
+    ID3D12GraphicsCommandList_CopyTextureRegion(g_cmdList, &dstLoc, 0, 0, 0, &srcLoc, NULL);
+
+    bar.Transition.StateBefore = D3D12_RESOURCE_STATE_COPY_SOURCE;
+    bar.Transition.StateAfter = D3D12_RESOURCE_STATE_PRESENT;
+    ID3D12GraphicsCommandList_ResourceBarrier(g_cmdList, 1, &bar);
+    ID3D12GraphicsCommandList_Close(g_cmdList);
+
+    ID3D12CommandList* cmdPtr = (ID3D12CommandList*)g_cmdList;
+    ID3D12CommandQueue_ExecuteCommandLists(g_cmdQueue, 1, &cmdPtr);
+    WaitForGpuIdle();
+
+    void* mapped = NULL;
+    D3D12_RANGE readRange = { 0, (SIZE_T)totalSize };
+    if (FAILED(ID3D12Resource_Map(rbBuf, 0, &readRange, &mapped)) || !mapped) {
+        ID3D12Resource_Release(rbBuf);
+        return 0;
+    }
+
+    uint8_t* dst = (uint8_t*)outRgbaBuffer;
+    const uint8_t* src = (const uint8_t*)mapped;
+    for (UINT i = 0; i < totalSize; i++) *(dst + i) = *(src + i);
+
+    D3D12_RANGE emptyRange = { 0, 0 };
+    ID3D12Resource_Unmap(rbBuf, 0, &emptyRange);
+    ID3D12Resource_Release(rbBuf);
+    return 1;
+}
 GDK_API void __stdcall D3D12Xs_ShutdownRenderer(void) {
     WaitForGpuIdle();
     if (g_fenceEvent) { CloseHandle(g_fenceEvent); g_fenceEvent = NULL; }

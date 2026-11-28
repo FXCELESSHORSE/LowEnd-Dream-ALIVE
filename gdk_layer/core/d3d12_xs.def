@@ -5,6 +5,7 @@ EXPORTS
     D3D12Xs_InitRenderer
     D3D12Xs_RenderClearFrame
     D3D12Xs_ShutdownRenderer
+    D3D12Xs_ReadbackLastFrame
 
     D3D12ConfigureVirtualMemoryX
     D3D12SerializeVersionedRootSignature
