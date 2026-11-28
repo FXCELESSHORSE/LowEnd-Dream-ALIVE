@@ -1,50 +1,42 @@
 {
     "projeto":  "LowEnd-Dream-ALIVE",
     "regra_verificacao":  "Compilou nao significa que funcionou; retornou sucesso nao significa que integrou.",
-    "gerado_em_utc":  "2026-11-28T18:08:08Z",
+    "gerado_em_utc":  "2026-11-28T18:14:08Z",
     "git":  {
                 "branch":  "main",
-                "commit":  "16b84d6c09975d6f388e3ac827b2eee10d06b741"
+                "commit":  "95a85a868a8e13747cae01d62c2b2f26131bff6c"
             },
     "compilador_confirmado":  "gcc.exe (Rev7, Built by MSYS2 project) 16.2.0",
     "estado_modulos":  {
                            "xmem_dll":  "APROVADO_TESTE_ISOLADO_E_CONCORRENTE_NAO_INTEGRADO",
                            "XCRDAPI_dll":  "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO",
-                           "d3d12_xs_dll":  {
-                                                "status":  "PENDENTE_VALIDACAO_INSTRUMENTADA",
-                                                "criterios_pendentes":  [
-                                                                            "Readback dos pixels do backbuffer real utilizado pelo renderer",
-                                                                            "Sincronizacao da GPU e leitura verificavel dos pixels",
-                                                                            "Diagnostico de objetos COM vivos usando ID3D12Debug e ReportLiveDeviceObjects",
-                                                                            "Registro das evidencias no manifesto sem resultados presumidos"
-                                                                        ]
-                                            }
+                           "d3d12_xs_dll":  "APROVADO_READBACK_BACKBUFFER_NAO_INTEGRADO"
                        },
     "artefatos_dll":  [
                           {
                               "arquivo":  "AcpHal.dll",
                               "tamanho_bytes":  2048,
-                              "sha256":  "BD312549BF45790910A0C3DE1B00A52DC362EB3D7DAE2FBE9487F1E860414874"
+                              "sha256":  "601D1D210F330F4CE534232590CDBC5F9723A0FDBB01AE162515AE0B87AA528B"
                           },
                           {
                               "arquivo":  "amd_fidelityfx_loader_xbox.dll",
                               "tamanho_bytes":  2048,
-                              "sha256":  "564D1620CC59A1575D33457524FAD610CCC55D5539AFC90B72F9DF4D31898B27"
+                              "sha256":  "8BF18FDABACD999C74844EAF54FC9C5ABA191B87555787DB004E26D9E0136EE4"
                           },
                           {
                               "arquivo":  "Bink2Scarlett.dll",
                               "tamanho_bytes":  2560,
-                              "sha256":  "92CC7916DBD8986F10C320DD691D61332982A112E42454CB38A881104CA9EAC0"
+                              "sha256":  "0719377EEAE7D2B1E5484DC9B6B4771D9C520A1E5FDABAE7649485B0142A6384"
                           },
                           {
                               "arquivo":  "chad.dll",
                               "tamanho_bytes":  2048,
-                              "sha256":  "67B335276C3BEA8C971F897E3ADC4CE61E6428D5F95514869BA3A2021368CEBF"
+                              "sha256":  "E387D617B5D88226B6F76591A5D43A839211AD39D87701E9C8AF1AA762E84236"
                           },
                           {
                               "arquivo":  "d3d12_xs.dll",
-                              "tamanho_bytes":  6144,
-                              "sha256":  "56A96C98FCA266A784EBC129E119B47E005B60FF5EC09641EA2A42D8A39BCDDB"
+                              "tamanho_bytes":  7680,
+                              "sha256":  "5FD29A2BDC51E9A302A36A5B9E579F451EBE14913E3D86790CC6F07FAD822A1D"
                           },
                           {
                               "arquivo":  "GameInput.dll",
@@ -54,44 +46,52 @@
                           {
                               "arquivo":  "libHttpClient.GDK.dll",
                               "tamanho_bytes":  4096,
-                              "sha256":  "1C3A72EB79DAFF772000BACC1E2E87C3D2FA124973566996807EA2A50E4238F5"
+                              "sha256":  "ABA420CCD85B1499CA1F6B430361B289519E2F85E7F099FA427ABAB0FE521241"
                           },
                           {
                               "arquivo":  "mini_dbg.dll",
                               "tamanho_bytes":  2048,
-                              "sha256":  "0998D80BC020D21C8210B3713343DC21483621B08FDF18CD5EE77EFBDDFAC675"
+                              "sha256":  "969F012A5E2C20CB617771EA60BB4CA8C6F1A86015DD5CCDC5633929686B2952"
                           },
                           {
                               "arquivo":  "xapu.dll",
                               "tamanho_bytes":  2048,
-                              "sha256":  "09F8E7F76CE9918CA2C8E6C87B83C784218D92EB88FB7560DFDD369FC29C9F1E"
+                              "sha256":  "BE5233B46AB12F1C24E3BF171995928C0F4A36582B8C4E0526193C2C448C078E"
                           },
                           {
                               "arquivo":  "XboxBvhBuilder.dll",
                               "tamanho_bytes":  2560,
-                              "sha256":  "F1AC6625AA9A1F5838B5B135A0EE77A036C2B0EE53BB7D5A9340F796FA27ED1D"
+                              "sha256":  "B93CCFB081C3A7536AD98B6DEFC6EF1828DE4FDA9CED4FBB7C5804B191CC0DBC"
                           },
                           {
                               "arquivo":  "XCRDAPI.dll",
                               "tamanho_bytes":  3584,
-                              "sha256":  "5DA33AD6A1BD737D29CDBF9487DB2DB4BC044FBBAA17FB1F446B83A6B6DD65D4"
+                              "sha256":  "12F4C49BB55FAFF80F067CF41B43254707479A857D52BD5EC0AE5886061EF6A6"
                           },
                           {
                               "arquivo":  "xg_xs.dll",
                               "tamanho_bytes":  2048,
-                              "sha256":  "BCFBFED24243F6983869500B1A905A7D7E1DF2828DA93EC151C1A1C40F8DD7ED"
+                              "sha256":  "A5D3EC0AD2C01E0C50A5D822F73FE21A4C058219B2C5105DCD640C28D1BE38A7"
                           },
                           {
                               "arquivo":  "xmem.dll",
                               "tamanho_bytes":  4608,
-                              "sha256":  "AA83E77E3307DDC6781840C2EA71206648A823004837B78D7B49D82D4333A56E"
+                              "sha256":  "5B07D762ECAF2998BB4134A9B521DF3954F01ED622822E7C92835F4DB7981A3A"
                           }
                       ],
     "execucao_testes":  [
                             {
+                                "teste":  "test_d3d12_xs.exe",
+                                "fonte":  "tests/test_d3d12_xs.c",
+                                "sha256_binario":  "20C2EB4CB898E463DDCC41E232DEB2432C0626F9368891364353C0CF266C3F6F",
+                                "exit_code":  0,
+                                "status":  "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO",
+                                "saida":  "[1/3 OK] Objetos criados diretamente pelo wrappedDev na GPU: AMD Radeon RX 580 2048SP (DebugLayer=INDISPONIVEL). | [2/3 OK] Readback do backbuffer real comprovado! (0,0)=(64,128,191,255), (64,64)=(64,128,191,255), (127,127)=(64,128,191,255). | [3/3 OK] Diagnostico D3D12Debug/InfoQueue concluido com 0 erros de validacao!"
+                            },
+                            {
                                 "teste":  "test_xmem_multithread.exe",
                                 "fonte":  "tests/test_xmem_multithread.c",
-                                "sha256_binario":  "9ED37CB002C08A9AFF8BD515F5B1CF47F7CADF319607ADBE9B990391D01CC55E",
+                                "sha256_binario":  "6B2446337B8E19B5DE7E1C634E05FBC3EBEA77B1FB9D07AC26FB0E62CDE53779",
                                 "exit_code":  0,
                                 "status":  "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO",
                                 "saida":  "[OK] Estresse concorrente aprovado (8 threads x 64 ciclos = 512 operacoes, contador final=0 bytes)!"
@@ -99,15 +99,23 @@
                             {
                                 "teste":  "test_xmem.exe",
                                 "fonte":  "tests/test_xmem.c",
-                                "sha256_binario":  "C9CC31CE986B8298AE99FA6A139B0DCDC3147AB43B7604C71E22E2ED9A2B850C",
+                                "sha256_binario":  "E8C01DF82A6BFD084E8EF3F4659D861FEDEA30758FAD8F3BD4E70352537AF27C",
                                 "exit_code":  0,
                                 "status":  "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO",
-                                "saida":  "[1/3 OK] Reserva virtual 24 GB: 0000020226FE0000 | [2/3 OK] Todas as 16.384 paginas (inicio, 32MB e fim 64MB-4) validadas! | [3/3 OK] Aliasing fisico bidirecional comprovado (0x12345678 \u003c-\u003e 0x87654321)!"
+                                "saida":  "[1/3 OK] Reserva virtual 24 GB: 000001BF88E30000 | [2/3 OK] Todas as 16.384 paginas (inicio, 32MB e fim 64MB-4) validadas! | [3/3 OK] Aliasing fisico bidirecional comprovado (0x12345678 \u003c-\u003e 0x87654321)!"
+                            },
+                            {
+                                "teste":  "test_win32_shared_aliasing.exe",
+                                "fonte":  "tests/test_win32_shared_aliasing.c",
+                                "sha256_binario":  "BBD42D5F6D0308315309C25F62A561DD5FEEB1073C6AF92DE8D2442F5554C6DE",
+                                "exit_code":  0,
+                                "status":  "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO",
+                                "saida":  "[1/3 OK] Duas visoes virtuais distintas (0000022117930000 != 0000022117940000) confirmadas como MEM_COMMIT + MEM_MAPPED. | [2/3 OK] Compartilhamento bidirecional comprovado nos dois sentidos (viewA \u003c-\u003e viewB). | [3/3 OK] Desmapeamento e estado MEM_FREE comprovados via VirtualQuery!"
                             },
                             {
                                 "teste":  "test_xcrdapi.exe",
                                 "fonte":  "tests/test_xcrdapi.c",
-                                "sha256_binario":  "F810BD6043499BD09BE2F61E3F3FA73972F3C7E14B79D6D3A0A145503C15E633",
+                                "sha256_binario":  "DF3133929B78A2B55310645C48B69BC7A0DE67050C0E5ABB89B0A752097140EE",
                                 "exit_code":  0,
                                 "status":  "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO",
                                 "saida":  "[1/4 OK] Todos os 6 simbolos resolvidos com assinatura identica ao gdk_compat.h. | [2/4 OK] Leitura por bloco (52 bytes em buffer de 64 bytes) concluida. | [3/4 OK] Zero-Copy MMAP identico byte a byte ao ReadChunk: \"LOWEND_DREAM_ALIVE_RX580_PAYLOAD_OK!\" | [4/4 OK] Protecao de fronteira e limpeza total (baseView, hMapping, hFile, fileSize) comprovadas!"
@@ -115,7 +123,7 @@
                         ],
     "integridade_arquivos_texto":  {
                                        "status":  "APROVADO",
-                                       "data_utc":  "2026-11-28T18:13:08Z",
+                                       "data_utc":  "2026-11-28T18:14:08Z",
                                        "arquivos_analisados":  51,
                                        "extensoes_analisadas":  [
                                                                     ".md",

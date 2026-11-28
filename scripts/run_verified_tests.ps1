@@ -24,6 +24,11 @@ $suite = @(
         Args  = @("-std=gnu11", "-O2", "-Wall", "-Wextra", "-Werror", "$Root\tests\test_xmem.c", "-o", "$Root\build\test_xmem.exe")
     },
     @{
+        Nome  = "test_win32_shared_aliasing.exe"
+        Fonte = "tests/test_win32_shared_aliasing.c"
+        Args  = @("-std=gnu11", "-O2", "-Wall", "-Wextra", "-Werror", "$Root\tests\test_win32_shared_aliasing.c", "-o", "$Root\build\test_win32_shared_aliasing.exe")
+    },
+    @{
         Nome  = "test_xcrdapi.exe"
         Fonte = "tests/test_xcrdapi.c"
         Args  = @("-std=gnu11", "-O2", "-Wall", "-Wextra", "-Werror", "-I$Root\gdk_layer\include", "$Root\tests\test_xcrdapi.c", "-o", "$Root\build\test_xcrdapi.exe")
@@ -91,12 +96,13 @@ $manifest = [ordered]@{
         xmem_dll = "APROVADO_TESTE_ISOLADO_E_CONCORRENTE_NAO_INTEGRADO"
         XCRDAPI_dll = "APROVADO_TESTE_ISOLADO_NAO_INTEGRADO"
         d3d12_xs_dll = "APROVADO_READBACK_BACKBUFFER_NAO_INTEGRADO"
+    }
     artefatos_dll = $artifactRecords
     execucao_testes = $testResults
 }
 
 $json = $manifest | ConvertTo-Json -Depth 6
-[System.IO.File]::WriteAllText("$Root\docs\build_manifest.json", $json, [System.Text.Encoding]::UTF8)
+[System.IO.File]::WriteAllText("$Root\docs\build_manifest.json", $json, (New-Object System.Text.UTF8Encoding($false)))
 Write-Host "`n[OK] Manifesto gravado incondicionalmente em docs\build_manifest.json" -ForegroundColor Cyan
 
 if ($anyFailure) { exit 1 }
